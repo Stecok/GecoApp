@@ -1,0 +1,10 @@
+name: Bridge feature request
+description: Suggest an improvement to local bridge setup or transport
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Use case and expected behaviour
+      description: Omit credentials and customer data.
+    validations:
+      required: true

@@ -1,0 +1,16 @@
+name: Bridge bug
+description: Report a local bridge problem with synthetic data
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Bridge, Geco and Node.js versions and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps and expected result
+      description: Use a synthetic project. Omit tokens, audit data and personal paths.
+    validations:
+      required: true

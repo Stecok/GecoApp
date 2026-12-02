@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "pl.gecoseo/geco-mcp",
+  "title": "Geco MCP bridge",
+  "description": "Connects an MCP client to the Geco desktop app on the same computer.",
+  "version": "0.29.0",
+  "websiteUrl": "https://gecoseo.pl/en/mcp-server/?ref=directory",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@gecoapp/mcp",
+      "version": "0.29.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "GECO_MCP_TOKEN",
+          "description": "Geco integration token from Settings → AI. Use the client's secret storage.",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "GECO_ENDPOINT_DIR",
+          "description": "Optional path to the endpoint directory for a separate Geco profile.",
+          "isRequired": false
+        },
+        {
+          "name": "GECO_MCP_URL",
+          "description": "Optional explicit local URL in the form http://127.0.0.1:<port>/mcp.",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}
