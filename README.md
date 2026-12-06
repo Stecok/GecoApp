@@ -6,7 +6,7 @@ The bridge connects an MCP client over stdio to Geco running on the same compute
 
 | Bridge   | Geco desktop                         | Node.js          | Platforms               |
 | -------- | ------------------------------------ | ---------------- | ----------------------- |
-| `0.29.x` | `0.29.0` through the latest `0.29.x` | `22.19` or later | Windows x64, Ubuntu x64 |
+| `0.30.x` | `0.30.0` through the latest `0.30.x` | `22.19` or later | Windows x64, Ubuntu x64 |
 
 Open Geco, sign in with a plan that includes MCP, and create an integration token in Settings → AI. Set `GECO_MCP_TOKEN` in the client's process environment using its secret storage or a secure local environment. A Read token is sufficient for reading saved findings. Keep token values out of command arguments, configuration examples, source control and logs.
 
@@ -16,14 +16,14 @@ The npm release contains the built bridge in a single JavaScript file. To build 
 
 ## Client configuration
 
-The following examples apply once the version is available on npm. Configure the token independently. The following JSON uses Unix-style process invocation. For Windows clients that require a shell to launch `npx.cmd`, use `"command": "cmd.exe"` with `"args": ["/d", "/c", "npx", "--yes", "@gecoapp/mcp@0.29.0"]`.
+The following examples apply once the version is available on npm. Configure the token independently. The following JSON uses Unix-style process invocation. For Windows clients that require a shell to launch `npx.cmd`, use `"command": "cmd.exe"` with `"args": ["/d", "/c", "npx", "--yes", "@gecoapp/mcp@0.30.0"]`.
 
 ### Claude Desktop and Cursor
 
 ```json
 {
   "mcpServers": {
-    "geco": { "command": "npx", "args": ["--yes", "@gecoapp/mcp@0.29.0"] }
+    "geco": { "command": "npx", "args": ["--yes", "@gecoapp/mcp@0.30.0"] }
   }
 }
 ```
@@ -31,7 +31,7 @@ The following examples apply once the version is available on npm. Configure the
 ### Claude Code
 
 ```sh
-claude mcp add --transport stdio geco -- npx --yes @gecoapp/mcp@0.29.0
+claude mcp add --transport stdio geco -- npx --yes @gecoapp/mcp@0.30.0
 ```
 
 ### Codex
@@ -39,7 +39,7 @@ claude mcp add --transport stdio geco -- npx --yes @gecoapp/mcp@0.29.0
 ```toml
 [mcp_servers.geco]
 command = "npx"
-args = ["--yes", "@gecoapp/mcp@0.29.0"]
+args = ["--yes", "@gecoapp/mcp@0.30.0"]
 env_vars = ["GECO_MCP_TOKEN"]
 ```
 
@@ -49,5 +49,5 @@ env_vars = ["GECO_MCP_TOKEN"]
 - **Token rejected:** configure a Geco integration token in Settings → AI. Create a new token if it was revoked.
 - **Account required:** follow the sign-in instructions returned by Geco.
 - **MCP not included:** open Geco and check that your plan includes MCP.
-- **Version mismatch:** update Geco if it is older than 0.29.0. If Geco is on a newer release line, update the bridge to match it.
+- **Version mismatch:** update Geco if it is older than 0.30.0. If Geco is on a newer release line, update the bridge to match it.
 - **Connection lost during a tool call:** check the operation's status in Geco before retrying. The bridge does not replay tool calls.

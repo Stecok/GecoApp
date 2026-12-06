@@ -3,13 +3,13 @@
   "name": "pl.gecoseo/geco-mcp",
   "title": "Geco MCP bridge",
   "description": "Connects an MCP client to the Geco desktop app on the same computer.",
-  "version": "0.29.0",
+  "version": "0.30.0",
   "websiteUrl": "https://gecoseo.pl/en/mcp-server/?ref=directory",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@gecoapp/mcp",
-      "version": "0.29.0",
+      "version": "0.30.0",
       "transport": {
         "type": "stdio"
       },
